@@ -1,0 +1,54 @@
+{
+  "name": "codex-statusblocks",
+  "version": "0.1.0",
+  "description": "Opinionated, block-based MCP status line provider for OpenAI Codex CLI with context window tracking, rate limit meters, agent state, and live git telemetry",
+  "type": "module",
+  "bin": {
+    "codex-statusblocks": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "postinstall.cjs"
+  ],
+  "scripts": {
+    "prepare": "npm run build",
+    "postinstall": "node postinstall.cjs",
+    "prebuild": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "preview": "node dist/cli.js preview"
+  },
+  "keywords": [
+    "codex",
+    "codex-cli",
+    "openai",
+    "mcp",
+    "statusline",
+    "status-bar",
+    "terminal",
+    "cli",
+    "box-drawing",
+    "rate-limit"
+  ],
+  "homepage": "https://github.com/okanerturan/codex-statusblocks#readme",
+  "bugs": {
+    "url": "https://github.com/okanerturan/codex-statusblocks/issues"
+  },
+  "author": "Okan Turan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/okanerturan/codex-statusblocks"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.12"
+  }
+}
