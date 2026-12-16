@@ -13,6 +13,8 @@ Requires Node.js ≥ 20 and Codex CLI ≥ 0.171.0. Works on macOS, Linux, and Wi
 
 ```sh
 npx codex-statusblocks init
+# or directly from GitHub:
+npx github:okanerturan/codex-statusblocks init
 ```
 
 This copies the MCP provider to `~/.codex/statusblocks/` and updates `~/.codex/config.toml` to:
@@ -28,6 +30,8 @@ Restart Codex CLI to activate (or switch providers anytime inside Codex with `/s
 npx codex-statusblocks@latest update
 npx codex-statusblocks uninstall
 ```
+
+Updates happen automatically — the provider checks for new versions daily in the background. The `postinstall` hook also auto-updates when you run `npm update -g codex-statusblocks`. Set `CODEX_STATUSBLOCKS_NO_UPDATE=1` to disable the background check. Check the package version with `codex-statusblocks --version` (or `-v`).
 
 ## Cards
 
